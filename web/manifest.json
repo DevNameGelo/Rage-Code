@@ -1,0 +1,1 @@
+{ "name": "RageCode", "short_name": "RageCode", "start_url": "/", "display": "standalone", "background_color": "#151413", "theme_color": "#151413", "icons": [{ "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml" }] }

@@ -1,0 +1,25 @@
+{
+  "name": "ragecode",
+  "version": "0.5.1",
+  "description": "AI coding agent with a web UI \u2014 phone, PC, laptop. skills, browser testing, auto failover, optional cloud terminal (E2B).",
+  "type": "module",
+  "bin": {
+    "ragecode": "bin/ragecode.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin",
+    "src",
+    "web",
+    "install.sh",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/ragecode.js run",
+    "test": "node test/run_all.mjs"
+  },
+  "license": "MIT"
+}

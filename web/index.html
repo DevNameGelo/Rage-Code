@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="ember">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#151413">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net; frame-src http: https:">
+<title>RageCode</title>
+<link rel="icon" href="/logo.svg">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header id="top">
+  <button class="ib" id="menuBtn" aria-label="Chats" data-i="menu"></button>
+  <button id="titleBtn" aria-label="Chat options"><span id="title">New chat</span><span data-i="chevDown" data-s="14"></span></button>
+  <div class="grow"></div>
+  <nav id="tabs" role="tablist">
+    <button data-tab="chat" class="on" aria-label="Chat" data-i="bot"></button>
+    <button data-tab="files" aria-label="Files" data-i="folder"></button>
+    <button data-tab="preview" aria-label="Preview" data-i="globe"></button>
+    <button data-tab="term" aria-label="Terminal" data-i="terminal"></button>
+  </nav>
+  <button class="ib" id="newBtn" aria-label="New chat" data-i="edit"></button>
+</header>
+
+<div id="toast" role="status" hidden></div>
+
+<main>
+  <section id="tab-chat" class="tab on">
+    <div id="scroll"><div class="col"><div id="messages"></div><div id="live"></div></div></div>
+    <button id="toBottom" class="ib round" aria-label="Scroll to bottom" data-i="arrowDown" hidden></button>
+    <div id="dock"><div class="col">
+      <div id="todos" hidden></div>
+      <div id="approvals"></div>
+      <div id="queued"></div>
+      <div id="palette" role="listbox" hidden></div>
+      <div id="composer">
+        <div id="attachments"></div>
+        <textarea id="input" rows="1" enterkeyhint="enter" placeholder="Reply to RageCode…"></textarea>
+        <div class="tools">
+          <button class="ib sm" id="attachBtn" aria-label="Attach" data-i="paperclip"></button>
+          <button class="chip" id="modeBtn"></button>
+          <button class="chip" id="styleBtn"></button>
+          <div class="grow"></div>
+          <button class="chip ghost" id="modelBtn"><span id="modelName">Pick a model</span><span data-i="chevDown" data-s="13"></span></button>
+          <button class="ib sm" id="micBtn" aria-label="Voice input" data-i="mic" hidden></button>
+          <button id="sendBtn" aria-label="Send" data-i="send"></button>
+          <button id="stopBtn" aria-label="Stop" data-i="stop" hidden></button>
+        </div>
+      </div>
+      <div class="hint" id="hint"></div>
+      <input type="file" id="fileInput" multiple hidden>
+    </div></div>
+  </section>
+
+  <section id="tab-files" class="tab">
+    <div class="bar">
+      <button class="ib" id="upDir" aria-label="Up" data-i="chevUp"></button>
+      <input id="pathInput" autocapitalize="off" spellcheck="false">
+      <button class="ib" id="newFile" aria-label="New file" data-i="filePlus"></button>
+      <button class="ib" id="refreshFiles" aria-label="Refresh" data-i="refresh"></button>
+    </div>
+    <div class="bar"><input id="fileFilter" type="search" placeholder="Filter files"></div>
+    <div id="fileList" class="list"></div>
+  </section>
+
+  <section id="tab-preview" class="tab">
+    <div class="bar">
+      <button class="ib" id="reloadPreview" aria-label="Reload" data-i="refresh"></button>
+      <input id="previewUrl" placeholder="http://127.0.0.1:3000" autocapitalize="off" inputmode="url" spellcheck="false">
+      <button class="ib" id="goPreview" aria-label="Go" data-i="chevRight"></button>
+    </div>
+    <div class="bar chips">
+      <button class="chip" id="previewProject"><span data-i="play" data-s="14"></span>Serve project</button>
+      <button class="chip" id="shotPreview"><span data-i="camera" data-s="14"></span>Screenshot</button>
+      <button class="chip" id="openExternal"><span data-i="external" data-s="14"></span>Browser</button>
+      <button class="chip" id="askPreview"><span data-i="sparkles" data-s="14"></span>Ask AI to test</button>
+    </div>
+    <div id="frameWrap"><iframe id="frame" title="Preview" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-pointer-lock allow-popups"></iframe><div id="frameEmpty"><span data-i="globe" data-s="34"></span><p>Serve the project or enter a URL</p></div></div>
+  </section>
+
+  <section id="tab-term" class="tab">
+    <div id="procs"></div>
+    <div id="termOut" tabindex="0"></div>
+    <div class="keys" id="termKeys"></div>
+    <div class="termbar">
+      <div class="cwd"><span data-i="folder" data-s="13"></span><span id="cwd">~</span></div>
+      <div class="row">
+        <span class="prompt">$</span>
+        <input id="termInput" placeholder="command" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        <label class="toggle" title="Run in background"><input type="checkbox" id="bg"><span>bg</span></label>
+        <button id="runBtn" aria-label="Run" data-i="play"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="shade" hidden></div>
+<aside id="drawer">
+  <div class="brand"><img src="/logo.svg" alt=""><b>RageCode</b><div class="grow"></div><button class="ib" id="closeDrawer" aria-label="Close" data-i="chevLeft"></button></div>
+  <button class="newchat" id="newChat2"><span data-i="plus"></span>New chat</button>
+  <button class="newchat cloud" id="cloudChat2"><span data-i="cloud"></span>Create Cloud Chat</button>
+  <div class="search"><span data-i="search" data-s="15"></span><input id="search" placeholder="Search chats" type="search"></div>
+  <div class="navlist">
+    <button id="tempChat"><span data-i="ghost"></span>Temporary chat</button>
+    <button id="projectsBtn"><span data-i="layers"></span>Projects<small id="projName"></small></button>
+    <button id="schedBtn"><span data-i="clock"></span>Schedules</button>
+  </div>
+  <div id="chatList"></div>
+  <div class="foot"><button id="settingsBtn"><span data-i="settings"></span>Settings</button><button class="ib" id="themeBtn" aria-label="Theme" data-i="sun"></button></div>
+</aside>
+
+<div id="sheet" hidden><div class="panel" role="dialog"><div class="grab"></div><div class="head"><b id="sheetTitle"></b><button class="ib" id="closeSheet" aria-label="Close" data-i="x"></button></div><div id="sheetBody"></div></div></div>
+<div id="zoom" hidden><img alt=""></div>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
